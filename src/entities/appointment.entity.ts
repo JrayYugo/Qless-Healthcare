@@ -1,6 +1,6 @@
 import {
   Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, OneToMany,
-  OneToOne, PrimaryGeneratedColumn, type Relation, Unique,
+  OneToOne, PrimaryGeneratedColumn, type Relation, Unique, UpdateDateColumn,
 } from 'typeorm';
 import { Patient } from './patient.entity';
 import { Doctor } from './doctor.entity';
@@ -54,6 +54,18 @@ export class Appointment {
 
   @CreateDateColumn({ name: 'DateBooked' })
   dateBooked: Date;
+
+  @CreateDateColumn({ name: 'CreatedAt' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'UpdatedAt' })
+  updatedAt: Date;
+
+  @Column({ name: 'IsDeleted', type: 'boolean', default: false })
+  isDeleted: boolean;
+
+  @Column({ name: 'CreatedBy', type: 'int', nullable: true })
+  createdBy: number | null;
 
   @OneToOne(() => Queue, (q) => q.appointment)
   queue: Relation<Queue>;

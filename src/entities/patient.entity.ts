@@ -1,5 +1,5 @@
 import {
-  Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn,
+  Column, CreateDateColumn, Entity, OneToMany, PrimaryGeneratedColumn, UpdateDateColumn,
 } from 'typeorm';
 import { Appointment } from './appointment.entity';
 import { Notification } from './notification.entity';
@@ -34,6 +34,18 @@ export class Patient {
 
   @CreateDateColumn({ name: 'DateRegistered' })
   dateRegistered: Date;
+
+  @CreateDateColumn({ name: 'CreatedAt' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'UpdatedAt' })
+  updatedAt: Date;
+
+  @Column({ name: 'IsDeleted', type: 'boolean', default: false })
+  isDeleted: boolean;
+
+  @Column({ name: 'CreatedBy', type: 'int', nullable: true })
+  createdBy: number | null;
 
   @OneToMany(() => Appointment, (a) => a.patient)
   appointments: Appointment[];

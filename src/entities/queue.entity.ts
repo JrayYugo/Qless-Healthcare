@@ -1,5 +1,6 @@
 import {
-  Column, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn, type Relation,
+  Column, CreateDateColumn, Entity, JoinColumn, OneToOne, PrimaryGeneratedColumn,
+  UpdateDateColumn, type Relation,
 } from 'typeorm';
 import { Appointment } from './appointment.entity';
 
@@ -34,4 +35,16 @@ export class Queue {
 
   @Column({ name: 'TimeCalled', type: 'datetime', nullable: true })
   timeCalled: Date;
+
+  @CreateDateColumn({ name: 'CreatedAt' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'UpdatedAt' })
+  updatedAt: Date;
+
+  @Column({ name: 'IsDeleted', type: 'boolean', default: false })
+  isDeleted: boolean;
+
+  @Column({ name: 'CreatedBy', type: 'int', nullable: true })
+  createdBy: number | null;
 }

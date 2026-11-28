@@ -1,5 +1,5 @@
 import {
-  Column, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, type Relation,
+  Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, PrimaryGeneratedColumn, UpdateDateColumn, type Relation,
 } from 'typeorm';
 import { Doctor } from './doctor.entity';
 
@@ -31,4 +31,16 @@ export class DoctorSchedule {
 
   @Column({ name: 'MaxPatients', type: 'int' })
   maxPatients: number;
+
+  @CreateDateColumn({ name: 'CreatedAt' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'UpdatedAt' })
+  updatedAt: Date;
+
+  @Column({ name: 'IsDeleted', type: 'boolean', default: false })
+  isDeleted: boolean;
+
+  @Column({ name: 'CreatedBy', type: 'int', nullable: true })
+  createdBy: number | null;
 }

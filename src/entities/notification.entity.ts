@@ -1,5 +1,5 @@
 import {
-  Column, CreateDateColumn, Entity, JoinColumn, ManyToOne,
+  Column, CreateDateColumn, Entity, JoinColumn, ManyToOne, UpdateDateColumn,
   PrimaryGeneratedColumn, type Relation,
 } from 'typeorm';
 import { Patient } from './patient.entity';
@@ -40,4 +40,19 @@ export class Notification {
 
   @Column({ name: 'IsRead', default: false })
   isRead: boolean;
+
+  @UpdateDateColumn({ name: 'DateUpdated' })
+  dateUpdated: Date;
+
+  @CreateDateColumn({ name: 'CreatedAt' })
+  createdAt: Date;
+
+  @UpdateDateColumn({ name: 'UpdatedAt' })
+  updatedAt: Date;
+
+  @Column({ name: 'IsDeleted', type: 'boolean', default: false })
+  isDeleted: boolean;
+
+  @Column({ name: 'CreatedBy', type: 'int', nullable: true })
+  createdBy: number | null;
 }
